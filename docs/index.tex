@@ -1,0 +1,53 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[spanish]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Documentación Bar}
+\author{Rafael Núñez Pedrosa}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Documentación del proyecto Bar para las asignaturas del profesor Orto.
+\end{abstract}
+
+\section{Erroes durante el proceso de programación}
+Durante el proceso de programación del proyecto Bar, me he encontrado con varios errores que he tenido que solucionar. A continuación, se describen algunos de los errores más comunes y cómo los solucioné:
+
+\subsection{La App se Cierra al Iniciar Petición de Red}
+\begin{itemize}
+    \item Problema: Problema: La aplicación de la tablet se cerraba inesperadamente o mostraba un error EACCES: Permission denied justo al pulsar el botón "Factura", que es cuando intentaba conectar con el servidor por primera vez.
+    \item Análisis: Mi portatil le cuesta ejecutar el emulador de Android Studio, así que opte por usar mi movil para emular la aplicación.
+    \item Solución: Lo solucione dandole permisos de internet. Escribi la linea \texttt{<uses-permission android:name="android.permission.INTERNET" />} en el fichero \texttt{AndroidManifest.xml}.
+\end{itemize}
+
+\subsection{La Conexión al Servidor Sigue Fallando con Error de Política de Seguridad}
+\begin{itemize}
+    \item Problema: La aplicación de la tablet seguía sin poder conectar con el servidor, mostrando un error relacionado con la "política de seguridad".
+    \item Análisis: Parece ser que Android no le gusta los datos HTTP porque es poco seguro, le gusta más HTTPS pero es más complicado de configurar. Como estoy trabajando en un entorno local de desarrollo, decidí permitir conexiones HTTP no seguras.
+    \item Solución: Creé una excepción de seguridad para permitir explícitamente el tráfico HTTP solo hacia la IP de mi servidor local. Creando un arcgivo \texttt{networksecurityconfig.xml} para definir el dominio(miIP) al que se le permite el tráfico en texto plano. Y en el AndroidManifest.xml añadí \texttt{<uses-permission android:name="android.permission.ACCESSNETWORKSTATE" />} y \texttt{android:networkSecurityConfig="@xml/networksecurityconfig">}
+\end{itemize}
+
+\subsection{El Botón "Pagar" en la Tablet Nunca se Activa}
+\begin{itemize}
+    \item Problema: Aunque marcaba un pedido como "servido" en la aplicación de cocina, el botón Pagar en la tablet permanecía desactivado con el mensaje Esperando a la cocina...
+    \item Análisis: Deduje que la tablet no estaba recibiendo la actualización de estado. Tras revisar la lógica, me di cuenta de que la tablet necesitaba una forma de preguntarle al servidor ¿cuál es el estado del pedido de mi mesa?. Mi servidor no tenía una ruta (endpoint) para responder a esa pregunta específica.
+    \item Añadí una nueva ruta GET /pedidos/mesa/:numero a mi server.js. Esta ruta busca en la base de datos el último pedido activo para un número de mesa y devuelve su estado. Luego, modifiqué la app de Android para que llamara a esta nueva ruta periódicamente hasta que el estado fuera servido.
+\end{itemize}
+
+\bibliographystyle{alpha}
+\bibliography{sample}
+
+\end{document}

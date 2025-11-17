@@ -2,51 +2,132 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/main_backgrorund2"
     tools:context=".MenuPagar">
 
-    <!-- Titulo -->
+    <!-- Título de la pantalla -->
     <TextView
-        android:id="@+id/menuPagarTitulo"
+        android:id="@+id/tituloPagar"
         android:layout_width="0dp"
-        android:layout_height="76dp"
-        android:gravity="center"
-        android:text="Menu Pagar"
-        android:textSize="36dp"
-        android:textStyle="bold"
+        android:layout_height="wrap_content"
         android:background="@android:color/holo_red_dark"
+        android:gravity="center"
+        android:padding="16dp"
+        android:text="Resumen del Pedido"
         android:textColor="@android:color/holo_orange_light"
+        android:textSize="34sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Subtitulo -->
+    <!-- Etiqueta para el número de mesa -->
     <TextView
-        android:id="@+id/menuPagarSubtitulo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:background="#FF9800"
-        android:gravity="center"
-        android:text="A pagar"
-        android:textColor="@color/white"
-        android:textSize="18dp"
-        android:textStyle="italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/menuPagarTitulo" />
-
-    <!-- Boton Pagar -->
-    <Button
-        android:id="@+id/botonPagar"
+        android:id="@+id/labelMesa"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Pagar"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="Mesa:"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tituloPagar" />
+
+    <!-- Número de mesa -->
+    <TextView
+        android:id="@+id/textoNumeroMesa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@id/labelMesa"
+        app:layout_constraintStart_toEndOf="@id/labelMesa"
+        tools:text="5" />
+
+    <!-- Estado del pedido -->
+    <TextView
+        android:id="@+id/textoEstadoPedido"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="italic"
+        app:layout_constraintStart_toStartOf="@+id/labelMesa"
+        app:layout_constraintTop_toBottomOf="@+id/labelMesa"
+        tools:text="Estado: Pendiente" />
+
+
+    <!-- Lista de productos del carrito -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerResumenPedido"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/labelTotal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/menuPagarSubtitulo" />
+        app:layout_constraintTop_toBottomOf="@id/labelMesa"
+        tools:listitem="@layout/item_producto_resumen" /> <!-- Usaremos un nuevo layout de item -->
+
+    <!-- Etiqueta del Total -->
+    <TextView
+        android:id="@+id/labelTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="24dp"
+        android:text="TOTAL:"
+        android:textColor="@color/white"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/btnPagar"
+        app:layout_constraintEnd_toStartOf="@+id/textoPrecioTotal" />
+
+    <!-- Precio Total -->
+    <TextView
+        android:id="@+id/textoPrecioTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        android:textColor="@android:color/holo_green_light"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@id/labelTotal"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="120.50 €" />
+
+    <!-- Botón de Pagar -->
+    <Button
+        android:id="@+id/btnPagar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@android:color/holo_green_dark"
+        android:padding="16dp"
+        android:text="Pagar y Confirmar"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnVolverAPedido"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Botón de Volver -->
+    <Button
+        android:id="@+id/btnVolverAPedido"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="#FF9800"
+        android:text="Modificar Pedido"
+        app:layout_constraintBaseline_toBaselineOf="@id/btnPagar"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

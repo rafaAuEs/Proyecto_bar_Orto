@@ -25,29 +25,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        Button mainBtn1 = findViewById(R.id.mainBtn1);
-        Button mainBtn2 = findViewById(R.id.mainBtn2);
-        Button mainBtn3 = findViewById(R.id.mainBtn3);
-        Button mainBtn4 = findViewById(R.id.mainBtn4);
-        Button mainBtn5 = findViewById(R.id.mainBtn5);
-        mainBtn1.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, menuPedido.class);
-            startActivity(intent);
-        });
-        mainBtn2.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, menuPedido.class);
-            startActivity(intent);
-        });
-        mainBtn3.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, menuPedido.class);
-            startActivity(intent);
-        });
-        mainBtn4.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, menuPedido.class);
-            startActivity(intent);
-        });
-        mainBtn5.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, menuPedido.class);
+        Button btnStart = findViewById(R.id.btnStart);
+        btnStart.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, MenuMesa.class);
             startActivity(intent);
         });
     }
